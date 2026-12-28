@@ -1,0 +1,549 @@
+@font-face {
+  font-family: 'Fusion Pixel';
+  src: url('/fonts/fusion-pixel-12px-zh_hans.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  --night: #1d1924;
+  --night-2: #2b2635;
+  --night-3: #423b4f;
+  --paper: #f3ecdc;
+  --paper-2: #e7ddc7;
+  --paper-3: #cdbf9f;
+  --ink: #2b2533;
+  --ink-2: #756957;
+  --orange: #d96f2b;
+  --green: #5f7d4f;
+  --edge: 2px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--night);
+  color: var(--paper);
+  font:
+    var(--body) / 1.6 'Fusion Pixel',
+    monospace;
+  -webkit-font-smoothing: none;
+  overflow: hidden;
+}
+
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: normal;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+canvas {
+  image-rendering: pixelated;
+}
+
+button,
+input,
+.button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button,
+.button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: var(--edge) solid var(--orange);
+  outline-offset: 4px;
+}
+
+.blank {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  color: var(--paper-3);
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+.home {
+  display: flex;
+  height: 100%;
+}
+
+.view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.room {
+  position: relative;
+  animation: lights-on 0.9s steps(6);
+}
+
+.room canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes lights-on {
+  from {
+    filter: brightness(0);
+  }
+}
+
+.photo,
+.pet {
+  position: absolute;
+}
+
+.pet {
+  width: 15%;
+}
+
+.photo {
+  cursor: zoom-in;
+}
+
+.photo:hover {
+  background: rgb(255 240 201 / 0.35);
+}
+
+.bubble {
+  position: absolute;
+  translate: -50% -100%;
+  padding: 2px 8px 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--big);
+  line-height: 1.2;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bubble,
+.polaroid,
+.bar nav button,
+.book button,
+.book .button {
+  box-shadow:
+    0 calc(-1 * var(--edge)) var(--line, var(--ink)),
+    0 var(--edge) var(--line, var(--ink)),
+    calc(-1 * var(--edge)) 0 var(--line, var(--ink)),
+    var(--edge) 0 var(--line, var(--ink));
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 100%;
+  width: 6px;
+  height: 6px;
+  background: var(--paper);
+  box-shadow:
+    -2px 0 var(--ink),
+    2px 0 var(--ink),
+    0 2px var(--ink);
+}
+
+.bubble[data-on='true'] {
+  visibility: visible;
+  animation: pop 0.24s steps(3);
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(8px) scale(0.6);
+  }
+}
+
+/* A photo up close --------------------------------------------------------- */
+
+.polaroid {
+  margin: auto;
+  padding: 18px 18px 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  background: #f9f5ec;
+  color: var(--ink);
+  cursor: zoom-out;
+  outline: none;
+  animation: unpin 0.3s steps(7);
+}
+
+.polaroid::backdrop {
+  background: rgb(20 17 26 / 0.8);
+  animation: appear 0.3s steps(4);
+}
+
+.polaroid img {
+  display: block;
+  max-width: min(86vw, 860px);
+  max-height: calc(92vh - 110px);
+  box-shadow: 0 0 0 var(--edge) var(--paper-3);
+}
+
+/* The writing never makes the frame wider than the picture. */
+.polaroid p {
+  contain: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 16px 0;
+  font-size: var(--big);
+  line-height: 1.5;
+}
+
+.polaroid span {
+  color: var(--ink-2);
+}
+
+@keyframes unpin {
+  from {
+    transform: translate(var(--from-x), var(--from-y)) scale(0.08);
+  }
+}
+
+/* The strip under the room ------------------------------------------------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 28px 24px;
+}
+
+.now {
+  min-width: 0;
+}
+
+.now p {
+  color: var(--paper-3);
+  animation: appear 0.6s steps(4);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.name {
+  display: block;
+  max-width: 100%;
+  font-size: var(--big);
+  line-height: 1.3;
+}
+
+.name:hover,
+.name:focus {
+  background: var(--night-2);
+  outline: none;
+}
+
+.bar nav {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.bar nav button {
+  --line: var(--night-3);
+  padding: 6px 14px 8px;
+  background: var(--night-2);
+  white-space: nowrap;
+}
+
+.bar nav button:hover {
+  background: var(--night-3);
+}
+
+.bar nav button[aria-pressed='true'] {
+  --line: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.bar .call {
+  --line: #f0a25f;
+  background: var(--orange);
+}
+
+.bar .call:hover {
+  background: #e98444;
+}
+
+.bar nav button:active,
+.book button:active,
+.book .button:active {
+  translate: 0 2px;
+}
+
+.problem {
+  color: var(--orange);
+}
+
+.view > .problem {
+  position: absolute;
+  inset: 16px 16px auto;
+  text-align: center;
+}
+
+/* The notebook ------------------------------------------------------------- */
+
+.book {
+  width: min(460px, 100%);
+  overflow-y: auto;
+  padding: 26px 30px 40px;
+  color: var(--ink);
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Crect width='2' height='2' fill='%23dccfb3'/%3E%3C/svg%3E");
+  box-shadow: inset 6px 0 var(--paper-2);
+  color-scheme: light;
+  animation: open 0.28s steps(5);
+}
+
+@keyframes open {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+.book header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.book h2 {
+  font-size: var(--big);
+}
+
+.book button,
+.book .button {
+  --line: var(--paper-3);
+  padding: 3px 10px 5px;
+  background: var(--paper);
+}
+
+.book button:hover:not(:disabled),
+.book .button:hover {
+  background: var(--paper-2);
+}
+
+.book button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.book button[aria-pressed='true'] {
+  --line: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lead,
+.empty,
+.search p {
+  color: var(--ink-2);
+  font-size: var(--text);
+}
+
+.lead,
+.empty {
+  margin-top: 14px;
+}
+
+.proof,
+.tags {
+  color: var(--ink-2);
+  font-size: var(--small);
+  line-height: 1.7;
+}
+
+.list li {
+  padding: 20px 0;
+  border-bottom: 2px dashed var(--paper-3);
+}
+
+.list li:last-child {
+  border: 0;
+}
+
+.habit {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+}
+
+.habit canvas {
+  width: 96px;
+  background: var(--paper-2);
+}
+
+.habit[data-verdict='no'] canvas,
+.habit[data-verdict='no'] h3,
+.habit[data-verdict='no'] .proof,
+.habit[data-verdict='no'] .tags {
+  opacity: 0.35;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tags span:first-child {
+  color: var(--green);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.list .actions {
+  font-size: var(--text);
+}
+
+.group {
+  margin-top: 30px;
+}
+
+.clip {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.book .play {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  background: var(--paper-2);
+}
+
+.play i {
+  width: 14px;
+  height: 16px;
+  background: var(--orange);
+  clip-path: polygon(
+    0 0,
+    30% 0,
+    30% 25%,
+    65% 25%,
+    65% 38%,
+    100% 38%,
+    100% 62%,
+    65% 62%,
+    65% 75%,
+    30% 75%,
+    30% 100%,
+    0 100%
+  );
+}
+
+.play svg {
+  flex: 1;
+  height: 32px;
+  fill: var(--ink);
+}
+
+.clip[data-on='false'] .play svg {
+  fill: var(--paper-3);
+}
+
+.search progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 12px 0 8px;
+  border: 0;
+  background: var(--paper-2);
+}
+
+.search progress::-webkit-progress-bar {
+  background: var(--paper-2);
+}
+
+.search progress::-webkit-progress-value {
+  background: var(--orange);
+}
+
+.search progress::-moz-progress-bar {
+  background: var(--orange);
+}
+
+.button input {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .home[data-open='true'] {
+    flex-direction: column;
+  }
+
+  .home[data-open='true'] .view {
+    flex: none;
+    height: 46%;
+  }
+
+  .book {
+    width: 100%;
+    flex: 1;
+    box-shadow: inset 0 6px var(--paper-2);
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
